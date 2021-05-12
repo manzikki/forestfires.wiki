@@ -1,4 +1,6 @@
-This page explains, for each type of visualization, what it is and how it is produced.
+This page explains, for each main type of visualization, what it is and how it is produced.
+
+<h2>Daily Map</h2>
 
 <img src="https://github.com/manzikki/forestfires/blob/master/images/2021-05-10pm25.jpg?raw=true" height="500">
 
@@ -21,6 +23,13 @@ Will produce files
 Please notice that the most recent date will not be today. This is because the data management at ECWMF takes a few days.
 At our server, the files are copied to /var/www/html/wfsru/ so they are accessible at http://wildlandfire.thairen.net.th/wfsru/
 
+There is a by-country, by-variable versions of the script (e.g. Extract_ECWMF_PM25_SEA_countries_daily.R), producing a map for each upper SEA country.
+At our server, these files are copied to each country's own directory: 
+/var/www/html/thai, /var/www/html/camb, /var/www/html/viet, /var/www/html/myan. 
+
+
+<h2>Monthly Bar Chart</h2>
+
 <img src="https://raw.githubusercontent.com/manzikki/forestfires/master/images/2021-05-pm25.jpg" height="500">
 
 This is a monthly bar chart of PM2.5 values in upper SEA. It is generated from a monthly file (see above) by the month-simple.r script.
@@ -37,7 +46,13 @@ Will produce files
 2021-05-wof.jpg
 </pre>
 
-The script month-simple-by-country.r generates the corresponding bar charts for each upper SEA countries. It is called similarly:
+At our server, the files are copied to /var/www/html/month so they are accessible at http://wildlandfire.thairen.net.th/month
+
+<h2>Monthly Bar Chart by Country</h2>
+
+<img src="https://raw.githubusercontent.com/manzikki/forestfires/master/images/THA-2021-05-pm25.jpg" height="500">
+
+The script month-simple-by-country.r generates the corresponding bar charts for each upper SEA countries. It is called (like month-simple.r):
 <pre>
 Rscript month-simple-by-country.r 2021-05.nc THA
 </pre>
@@ -53,6 +68,37 @@ THA-2021-05-wof.jpg
 </pre>
 
 
+<h2>Month AVG by Years</h2>
 
-<img src="https://raw.githubusercontent.com/manzikki/forestfires/master/images/THA-2021-05-pm25.jpg" height="500">
-This is a daily PM2.5 map for Thailand.
+<img src="https://raw.githubusercontent.com/manzikki/forestfires/master/images/tha03.csv.jpg" height="500">
+
+This is a bar graph showing average PM2.5 emissions in March in Thailand over some years. This graph is produced in a 2 step method.
+
+1. Our monthly data files are placed in /var/www/html/data. We can generate the by-country one month graph using this data (see above). But we can simultaneously collect the output of the graph generating script. The following example shows such analysis so that the output is directed into a file called allp.txt
+<pre>
+for i in /var/www/html/data/20??-05.nc
+do
+  Rscript month-simple-by-country.r $i THA >> allc.txt
+done
+</pre>
+
+The resulting text file allx.txt will contain lines like
+<pre>
+[1] "2015-02 THA Average fire PM2.5 emissions per day: 470 max: 1170"
+</pre>
+for all the months it analyses.
+
+2. We run the script makecvs_and_year_graphs.sh. This script scans through allc.txt looking for lines related to a SEA country and a month. It builds a CSV file that looks like this (this file is called tha03.csv for Thailand, March).
+<pre>
+Year, Value
+2015, 1513
+2016, 2266
+2017, 664
+2018, 402
+2019, 988
+2020, 899
+2021, 413
+</pre>
+After that, the script calls an R script  year_bar_charts.r with the relevant parameters (country name and title).
+
+These files can be found at /var/www/html/month-graphs.

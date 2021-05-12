@@ -76,7 +76,7 @@ This is a bar graph showing average PM2.5 emissions in March in Thailand over so
 
 1. Our monthly data files are placed in /var/www/html/data. We can generate the by-country one month graph using this data (see above). But we can simultaneously collect the output of the graph generating script. The following example shows such analysis so that the output is directed into a file called allp.txt
 <pre>
-for i in /var/www/html/data/20??-05.nc
+for i in /var/www/html/data/20??-??.nc
 do
   Rscript month-simple-by-country.r $i THA >> allc.txt
 done

@@ -21,6 +21,38 @@ Will produce files
 Please notice that the most recent date will not be today. This is because the data management at ECWMF takes a few days.
 At our server, the files are copied to /var/www/html/wfsru/ so they are accessible at http://wildlandfire.thairen.net.th/wfsru/
 
-<img src="https://github.com/manzikki/forestfires/blob/master/images/2021-05pm25.jpg?raw=true" height="500">
+<img src="https://raw.githubusercontent.com/manzikki/forestfires/master/images/2021-05-pm25.jpg" height="500">
 
-This is a monthly bar chart of PM2.5 values in upper SEA.
+This is a monthly bar chart of PM2.5 values in upper SEA. It is generated from a monthly file (see above) by the month-simple.r script.
+
+<pre>
+Rscript month-simple.r 2021-05.nc
+</pre>
+Will produce files
+<pre>
+2021-05-frp.jpg
+2021-05-pm25.jpg
+2021-05-co.jpg
+2021-05-co2.jpg
+2021-05-wof.jpg
+</pre>
+
+The script month-simple-by-country.r generates the corresponding bar charts for each upper SEA countries. It is called similarly:
+<pre>
+Rscript month-simple-by-country.r 2021-05.nc THA
+</pre>
+Where THA stands for Thailand. Other possible parameters: LAO, KHM, MMR, VNM
+
+It will produce files
+<pre>
+THA-2021-05-frp.jpg
+THA-2021-05-pm25.jpg
+THA-2021-05-co.jpg
+THA-2021-05-co2.jpg
+THA-2021-05-wof.jpg
+</pre>
+
+
+
+<img src="https://raw.githubusercontent.com/manzikki/forestfires/master/images/THA-2021-05-pm25.jpg" height="500">
+This is a daily PM2.5 map for Thailand.

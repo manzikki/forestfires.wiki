@@ -102,3 +102,9 @@ Year, Value
 After that, the script calls an R script  year_bar_charts.r with the relevant parameters (country name and title).
 
 These files can be found at /var/www/html/month-graphs.
+
+Notes:
+
+It is possible to uncomment some lines in makecvs_and_year_graphs.sh to make to run both steps 1 and 2, but it will take several days.
+
+month-simple-by-country.r accepts the following country/area parameters: THA LAO KHM MMR VNM SEA (SEA = all of upper South East Asia).

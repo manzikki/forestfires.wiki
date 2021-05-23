@@ -20,6 +20,9 @@ Will produce files
 2021-05-02pm25.jpg
 ..
 </pre>
+
+The daily CO2 maps presenting all of upper SEA are now scaled uniformly 0..25.
+
 Please notice that the most recent date will not be today. This is because the data management at ECWMF takes a few days.
 At our server, the files are copied to /var/www/html/wfsru/ so they are accessible at http://wildlandfire.thairen.net.th/wfsru/
 

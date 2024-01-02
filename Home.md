@@ -36,9 +36,7 @@ The daily CO2 maps presenting all of upper SEA are now scaled uniformly 0..25.
 Please notice that the most recent date will not be today. This is because the data management at ECWMF takes a few days.
 At our server, the files are copied to /var/www/html/wfsru/ so they are accessible at http://wildlandfire.thairen.net.th/wfsru/
 
-There are by-country, by-variable versions of the script (e.g. Extract_ECWMF_PM25_SEA_countries_daily.R), producing a map for each upper SEA country.
-At our server, these files are copied to each country's own directory: 
-/var/www/html/thai, /var/www/html/camb, /var/www/html/viet, /var/www/html/myan. 
+<!-- There are by-country, by-variable versions of the script (e.g. Extract_ECWMF_PM25_SEA_countries_daily.R), producing a map for each upper SEA country. At our server, these files are copied to each country's own directory: /var/www/html/thai, /var/www/html/camb, /var/www/html/viet, /var/www/html/myan. -->
 
 
 <h2>Monthly Bar Chart</h2>

@@ -6,7 +6,7 @@ The easiest way is to use the Python 3 script month3.py (https://github.com/manz
 
 Before running the script you need to set up an account at ECMWF but you can do it using the link above. Get an API key using this URL: https://api.ecmwf.int/v1/key/ and set up the .ecmwfapirc file as shown there.
 
-Please read the library requirement inside the month3.py (and install them). Then run the program: python3 month3.py
+Please read the library requirement inside the month3.py (and install them). Then run the program: python3 month3.py (or python3 month3.py THIS).
 
 <h2>Daily Maps from month files</h2>
 

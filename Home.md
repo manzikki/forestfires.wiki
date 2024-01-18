@@ -117,3 +117,10 @@ Notes:
 month-simple-by-country.r accepts the following country/area parameters: THA LAO KHM MMR VNM SEA (SEA = all of upper South East Asia).
 
 <h2>Last 12 months values graphs</h2>
+
+<img src="https://raw.githubusercontent.com/manzikki/forestfires/master/images/SEA-pm25-12m.jpg" height="500">
+
+Generated using the script 12-month-barchart-pm25.sh. This one is not fully automated yet, need to run it like this:
+
+bash 12-month-barchart-pm25.sh 2022 10
+

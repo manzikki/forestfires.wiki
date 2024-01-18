@@ -86,21 +86,18 @@ THA-2021-05-wof.jpg
 
 This is a bar graph showing average PM2.5 emissions in March in Thailand over some years. This graph is produced in a 2 step method.
 
-1. Our monthly data files are placed in /var/www/html/data. We can generate the by-country one month graph using this data (see above). But we can simultaneously collect the output of the graph generating script. The following example shows such analysis so that the output is directed into a file called allp.txt
-<pre>
-for i in /var/www/html/data/20??-??.nc
-do
-  Rscript month-simple-by-country.r $i THA >> allc.txt
-done
-</pre>
+1. Our monthly data files are placed in /var/www/html/data. We can generate the by-country one month graph using this data (see above). But we can simultaneously collect the output of the graph generating script. 
 
-The resulting text file allx.txt will contain lines like
+The resulting text file will contain lines like
 <pre>
 [1] "2015-02 THA Average fire PM2.5 emissions per day: 470 max: 1170"
 </pre>
 for all the months it analyses.
 
-2. We run the script makecvs_and_year_graphs.sh. This script scans through allc.txt looking for lines related to a SEA country and a month. It builds a CSV file that looks like this (this file is called tha03.csv for Thailand, March).
+
+Running the script makecvs_and_year_graphs.sh -f will build a file allc.txt. It iterates over all the nc files, calls the month-simple script for each of them and puts the result in the allc.txt file.
+
+The script then scans through allc.txt looking for lines related to a SEA country and a month. It builds a CSV file that looks like this (this file is called tha03.csv for Thailand, March).
 <pre>
 Year, Value
 2015, 1513
@@ -117,6 +114,6 @@ These files can be found at /var/www/html/month-graphs.
 
 Notes:
 
-It is possible to uncomment some lines in makecvs_and_year_graphs.sh to make to run both steps 1 and 2, but it will take several days.
-
 month-simple-by-country.r accepts the following country/area parameters: THA LAO KHM MMR VNM SEA (SEA = all of upper South East Asia).
+
+<h2>Last 12 months values graphs</h2>

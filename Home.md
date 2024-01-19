@@ -68,7 +68,7 @@ The script month-simple-by-country.r generates the corresponding bar charts for 
 <pre>
 Rscript month-simple-by-country.r 2021-05.nc THA
 </pre>
-Where THA stands for Thailand. Other possible parameters: LAO, KHM, MMR, VNM
+Where THA stands for Thailand. Other possible parameters: LAO, KHM, MMR, VNM, SEA (SEA = all the upper SEA countries combined).
 
 It will produce files
 <pre>
@@ -112,15 +112,8 @@ After that, the script calls an R script  year_bar_charts.r with the relevant pa
 
 These files can be found at /var/www/html/month-graphs.
 
-Notes:
-
-month-simple-by-country.r accepts the following country/area parameters: THA LAO KHM MMR VNM SEA (SEA = all of upper South East Asia).
-
 <h2>Last 12 months values graphs</h2>
 
 <img src="https://raw.githubusercontent.com/manzikki/forestfires/master/images/SEA-pm25-12m.jpg" height="500">
 
-Generated using the script 12-month-barchart-pm25.sh. This one is not fully automated yet, need to run it like this:
-
-bash 12-month-barchart-pm25.sh 2022 10
-
+Generated using the script 12-month-barchart-pm25.sh that is invoked by the script makecvs_and_year_graphs.sh. makecvs_and_year_graphs.sh runs daily by cron. Root's cron copies the 12 month bar chart to /var/www/html/12m.
